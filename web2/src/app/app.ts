@@ -1,12 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Clicker } from './components/clicker/clicker';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Clicker],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('web2');
-}
+export class App { }
