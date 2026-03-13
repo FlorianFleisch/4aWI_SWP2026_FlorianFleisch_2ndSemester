@@ -1,0 +1,58 @@
+<div class="students">
+  <h2>Schüler erstellen</h2>
+
+  <div class="form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Vorname *</label>
+        <input type="text" [(ngModel)]="firstname" placeholder="Vorname" />
+      </div>
+      <div class="form-group">
+        <label>Nachname *</label>
+        <input type="text" [(ngModel)]="lastname" placeholder="Nachname" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Geschlecht</label>
+        <select [(ngModel)]="gender">
+          @for (opt of genderOptions; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Geburtsdatum *</label>
+        <input type="date" [(ngModel)]="birthdate" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Klasse</label>
+        <select [(ngModel)]="schoolClass">
+          @for (opt of classOptions; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Zweig</label>
+        <select [(ngModel)]="track">
+          @for (opt of trackOptions; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <button (click)="createStudent()">Schüler erstellen</button>
+  </div>
+
+  @if (message(); as msg) {
+    <div class="message" [class.success]="lastCreatedId() !== null">
+      {{ msg }}
+    </div>
+  }
+</div>

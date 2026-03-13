@@ -1,0 +1,46 @@
+<div class="classrooms">
+  <h2>Klassenraum erstellen</h2>
+
+  <div class="form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Name *</label>
+        <input type="text" [(ngModel)]="name" placeholder="z.B. E301" />
+      </div>
+      <div class="form-group">
+        <label>Größe *</label>
+        <input type="text" [(ngModel)]="size" placeholder="z.B. groß" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Sitzplätze *</label>
+        <input type="number" [(ngModel)]="seats" min="1" />
+      </div>
+      <div class="form-group checkbox-group">
+        <label>
+          <input type="checkbox" [(ngModel)]="cynap" />
+          Cynap vorhanden
+        </label>
+      </div>
+    </div>
+
+    <button (click)="createClassroom()">Klassenraum erstellen</button>
+  </div>
+
+  @if (message(); as msg) {
+    <div class="message">{{ msg }}</div>
+  }
+
+  @if (cynapRooms().length > 0) {
+    <div class="cynap-section">
+      <h3>Räume mit Cynap</h3>
+      <div class="room-chips">
+        @for (room of cynapRooms(); track room.id) {
+          <span class="chip">{{ room.name }}</span>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,157 @@
+.schools {
+  padding: 1rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  color: #1a1a2e;
+}
+
+.create-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.create-form input {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.create-form button {
+  padding: 0.6rem 1.2rem;
+  background: #1a1a2e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.create-form button:hover {
+  background: #16213e;
+}
+
+.school-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.school-card {
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: all 0.2s;
+}
+
+.school-card:hover {
+  border-color: #1a1a2e;
+}
+
+.school-card.selected {
+  border-color: #1a1a2e;
+  background: #f0f0ff;
+}
+
+.school-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.school-id {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.empty {
+  color: #999;
+  font-style: italic;
+}
+
+.school-details {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.school-details h3 {
+  margin-bottom: 1rem;
+  color: #1a1a2e;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detail-item .label {
+  font-size: 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.detail-item .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.section {
+  margin-top: 1rem;
+}
+
+.section h4 {
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.section ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.section li {
+  background: #e8f5e9;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  font-size: 0.85rem;
+  color: #888;
+  text-transform: uppercase;
+}

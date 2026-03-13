@@ -1,0 +1,93 @@
+<div class="schools">
+  <h2>Schulen</h2>
+
+  <div class="create-form">
+    <input
+      type="text"
+      [(ngModel)]="newSchoolName"
+      placeholder="Schulname"
+      (keyup.enter)="createSchool()"
+    />
+    <button (click)="createSchool()">Schule erstellen</button>
+  </div>
+
+  <div class="school-list">
+    @for (school of schools(); track school.id) {
+      <div
+        class="school-card"
+        [class.selected]="selectedSchool()?.id === school.id"
+        (click)="selectSchool(school)"
+      >
+        <span class="school-name">{{ school.name }}</span>
+        <span class="school-id">ID: {{ school.id }}</span>
+      </div>
+    } @empty {
+      <p class="empty">Noch keine Schulen vorhanden.</p>
+    }
+  </div>
+
+  @if (selectedSchool(); as school) {
+    <div class="school-details">
+      <h3>{{ school.name }} – Details</h3>
+      @if (schoolValues(); as vals) {
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="label">Schüler</span>
+            <span class="value">{{ vals.numberOfStudents }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Männlich</span>
+            <span class="value">{{ vals.numberOfMaleStudents }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Weiblich</span>
+            <span class="value">{{ vals.numberOfFemaleStudents }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Ø Alter</span>
+            <span class="value">{{ vals.averageAgeOfStudents | number:'1.1-1' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Klassenräume</span>
+            <span class="value">{{ vals.numberOfClassrooms }}</span>
+          </div>
+        </div>
+
+        @if (vals.classroomsWithCynap.length > 0) {
+          <div class="section">
+            <h4>Räume mit Cynap</h4>
+            <ul>
+              @for (room of vals.classroomsWithCynap; track room) {
+                <li>{{ room }}</li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (getClassEntries().length > 0) {
+          <div class="section">
+            <h4>Schüler pro Klasse</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Klasse</th>
+                  <th>Anzahl</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (entry of getClassEntries(); track entry.key) {
+                  <tr>
+                    <td>{{ entry.key }}</td>
+                    <td>{{ entry.value }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      } @else {
+        <p>Keine Daten vorhanden (noch keine Schüler/Räume zugeordnet).</p>
+      }
+    </div>
+  }
+</div>

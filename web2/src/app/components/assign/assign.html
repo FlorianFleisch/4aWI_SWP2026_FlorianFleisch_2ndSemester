@@ -1,0 +1,44 @@
+<div class="assign">
+  <h2>Zuweisungen</h2>
+
+  <div class="section">
+    <h3>Schüler zu Schule hinzufügen</h3>
+    <div class="form-inline">
+      <select [(ngModel)]="selectedSchoolId">
+        <option [value]="0" disabled>Schule wählen...</option>
+        @for (school of schools(); track school.id) {
+          <option [value]="school.id">{{ school.name }}</option>
+        }
+      </select>
+      <input type="number" [(ngModel)]="studentId" placeholder="Schüler-ID" min="1" />
+      <button (click)="addStudentToSchool()">Zuweisen</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Klassenraum zu Schule hinzufügen</h3>
+    <div class="form-inline">
+      <select [(ngModel)]="selectedSchoolId">
+        <option [value]="0" disabled>Schule wählen...</option>
+        @for (school of schools(); track school.id) {
+          <option [value]="school.id">{{ school.name }}</option>
+        }
+      </select>
+      <input type="number" [(ngModel)]="classroomId" placeholder="Raum-ID" min="1" />
+      <button (click)="addClassroomToSchool()">Zuweisen</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Schüler zu Klassenraum hinzufügen</h3>
+    <div class="form-inline">
+      <input type="number" [(ngModel)]="classroomForStudentId" placeholder="Raum-ID" min="1" />
+      <input type="number" [(ngModel)]="studentForClassroomId" placeholder="Schüler-ID" min="1" />
+      <button (click)="addStudentToClassroom()">Zuweisen</button>
+    </div>
+  </div>
+
+  @if (message(); as msg) {
+    <div class="message">{{ msg }}</div>
+  }
+</div>
